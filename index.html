@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Graduation Night – Dương Minh Hiếu</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Dancing+Script:wght@600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================= RESET ================= */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(ellipse at bottom, #020111 0%, #000 70%);
+    }
+
+    /* ================= BACKGROUND LAYERS ================= */
+    .scene {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    /* Star field */
+    .stars, .stars2, .stars3 {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background-repeat: repeat;
+      animation: moveStars linear infinite;
+    }
+    .stars { background-image: url('https://raw.githubusercontent.com/Marciuz/stars-animation/master/stars.png'); animation-duration: 200s; opacity: 0.4; }
+    .stars2 { background-image: url('https://raw.githubusercontent.com/Marciuz/stars-animation/master/stars2.png'); animation-duration: 300s; opacity: 0.3; }
+    .stars3 { background-image: url('https://raw.githubusercontent.com/Marciuz/stars-animation/master/stars3.png'); animation-duration: 400s; opacity: 0.2; }
+
+    @keyframes moveStars {
+      from { transform: translate3d(0,0,0); }
+      to   { transform: translate3d(-50%, -50%, 0); }
+    }
+
+    /* Moon */
+    .moon {
+      position: absolute;
+      top: 6%;
+      right: 8%;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, #d9d9d9 40%, #aaa 65%, #777 80%, #555 100%);
+      box-shadow: 0 0 80px rgba(255,255,255,0.8), 0 0 160px rgba(255,255,255,0.4);
+      animation: moonGlow 6s ease-in-out infinite alternate;
+    }
+    @keyframes moonGlow {
+      from { box-shadow: 0 0 60px rgba(255,255,255,0.6), 0 0 120px rgba(255,255,255,0.3); }
+      to   { box-shadow: 0 0 100px rgba(255,255,255,0.9), 0 0 200px rgba(255,255,255,0.5); }
+    }
+
+    /* Shooting stars */
+    .shooting-star {
+      position: absolute;
+      top: -10%;
+      left: 110%;
+      width: 200px;
+      height: 2px;
+      background: linear-gradient(-45deg, rgba(255,255,255,1), rgba(255,255,255,0));
+      animation: shooting 6s linear infinite;
+      opacity: 0.8;
+    }
+    .shooting-star:nth-child(2) { animation-delay: 2s; top: 20%; }
+    .shooting-star:nth-child(3) { animation-delay: 4s; top: 40%; }
+
+    @keyframes shooting {
+      from { transform: translate3d(0,0,0); }
+      to   { transform: translate3d(-140vw, 80vh, 0); }
+    }
+
+    /* Ocean */
+    .ocean {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 55%;
+      background: linear-gradient(to top, #000814 0%, #001d3d 40%, #003566 65%, transparent 100%);
+      overflow: hidden;
+    }
+
+    .wave {
+      position: absolute;
+      width: 200%;
+      height: 100px;
+      background: rgba(255,255,255,0.03);
+      border-radius: 100% 100% 0 0;
+      animation: waveMove linear infinite;
+    }
+    .wave1 { bottom: 0; animation-duration: 18s; opacity: 0.35; }
+    .wave2 { bottom: 20px; animation-duration: 25s; opacity: 0.25; }
+    .wave3 { bottom: 40px; animation-duration: 35s; opacity: 0.2; }
+
+    @keyframes waveMove {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* Water reflection */
+    .reflection {
+      position: absolute;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 70% 10%, rgba(255,255,255,0.15), transparent 60%),
+                  radial-gradient(circle at 40% 20%, rgba(255,255,255,0.08), transparent 65%);
+      animation: shimmer 6s ease-in-out infinite alternate;
+      mix-blend-mode: screen;
+    }
+
+    @keyframes shimmer {
+      from { opacity: 0.4; }
+      to   { opacity: 0.7; }
+    }
+
+    /* Fog */
+    .fog {
+      position: absolute;
+      inset: 0;
+      background: url('https://raw.githubusercontent.com/Marciuz/stars-animation/master/fog.png') repeat;
+      opacity: 0.15;
+      animation: fogMove 120s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes fogMove {
+      from { background-position: 0 0; }
+      to   { background-position: -1000px 500px; }
+    }
+
+    /* Fireflies */
+    .firefly {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffacd, #ffd700);
+      box-shadow: 0 0 10px #ffd700;
+      animation: fly 10s linear infinite, blink 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes fly {
+      from { transform: translate(0,0); }
+      to   { transform: translate(300px, -200px); }
+    }
+    @keyframes blink {
+      from { opacity: 0.2; }
+      to   { opacity: 1; }
+    }
+
+    /* ================= CARD ================= */
+    .center-wrapper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      perspective: 1000px;
+    }
+
+    .invite-card {
+      position: relative;
+      width: 340px;
+      padding: 36px 28px 34px;
+      background: linear-gradient(145deg, rgba(20,35,45,0.9), rgba(40,70,85,0.75));
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 26px;
+      border: 2px solid rgba(230,201,122,0.65);
+      box-shadow:
+        0 30px 80px rgba(0,0,0,0.6),
+        inset 0 0 1px rgba(255,255,255,0.4),
+        0 0 40px rgba(230,201,122,0.25);
+      text-align: center;
+      color: #f4f7f8;
+      transform-style: preserve-3d;
+      animation: floatCard 8s ease-in-out infinite;
+    }
+
+    @keyframes floatCard {
+      0%   { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+      50%  { transform: translateY(-12px) rotateX(4deg) rotateY(-4deg); }
+      100% { transform: translateY(0) rotateX(0deg) rotateY(0deg); }
+    }
+
+    /* Graduation cap */
+    .cap {
+      position: absolute;
+      top: -14px;
+      right: -12px;
+      font-size: 22px;
+      color: #f3d58a;
+      text-shadow: 0 0 12px rgba(243,213,138,0.7);
+      animation: capGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes capGlow {
+      from { text-shadow: 0 0 8px rgba(243,213,138,0.4); }
+      to   { text-shadow: 0 0 18px rgba(243,213,138,0.9); }
+    }
+
+    /* Card text */
+    .invite-sub {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 8px;
+    }
+
+    .invite-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #f3d58a;
+      text-shadow: 0 0 18px rgba(243,213,138,0.6);
+      margin-bottom: 6px;
+    }
+
+    .invite-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      margin: 16px 0 20px;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(255,255,255,0.8);
+      animation: nameGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes nameGlow {
+      from { text-shadow: 0 0 10px rgba(255,255,255,0.4); }
+      to   { text-shadow: 0 0 20px rgba(243,213,138,0.9); }
+    }
+
+    .invite-info {
+      display: flex;
+      justify-content: space-between;
+      margin: 18px 0 22px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .invite-info span {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1px;
+      opacity: 0.7;
+      margin-bottom: 2px;
+    }
+
+    /* ================= RSVP BUTTON ================= */
+    .rsvp-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 0;
+      border-radius: 999px;
+      border: none;
+      font-size: 14px;
+      letter-spacing: 1px;
+      font-weight: 500;
+      cursor: pointer;
+      color: #000814;
+      background: linear-gradient(135deg, #f3d58a, #fff3c4, #f3d58a);
+      box-shadow:
+        0 6px 20px rgba(243,213,138,0.5),
+        0 0 30px rgba(243,213,138,0.4);
+      transition: all 0.35s ease;
+    }
+
+    .rsvp-btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 10px 30px rgba(243,213,138,0.7),
+        0 0 40px rgba(243,213,138,0.6);
+    }
+
+    .rsvp-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* ================= CONFIRM POPUP ================= */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      z-index: 100;
+    }
+
+    .popup.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup-content {
+      background: linear-gradient(145deg, rgba(20,35,45,0.95), rgba(40,70,85,0.9));
+      backdrop-filter: blur(18px);
+      border-radius: 22px;
+      padding: 28px 24px 26px;
+      width: 300px;
+      text-align: center;
+      border: 2px solid rgba(230,201,122,0.6);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 30px rgba(230,201,122,0.3);
+      color: #fff;
+      animation: popupIn 0.5s ease;
+    }
+
+    @keyframes popupIn {
+      from { transform: scale(0.85) translateY(20px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .popup h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #f3d58a;
+      text-shadow: 0 0 12px rgba(243,213,138,0.6);
+    }
+
+    .popup p {
+      font-size: 13px;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+
+    .popup button {
+      margin-top: 6px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-size: 13px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #f3d58a, #fff3c4);
+      color: #000814;
+      box-shadow: 0 6px 18px rgba(243,213,138,0.5);
+      transition: all 0.3s ease;
+    }
+
+    .popup button:hover {
+      transform: scale(1.05);
+    }
+
+    /* ================= MUSIC ================= */
+    audio { display: none; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Background Scene -->
+  <div class="scene">
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="stars3"></div>
+
+    <div class="moon"></div>
+
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+    <div class="shooting-star"></div>
+
+    <div class="ocean">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+      <div class="reflection"></div>
+    </div>
+
+    <div class="fog"></div>
+
+    <!-- Fireflies -->
+    <div class="firefly" style="top:70%; left:20%; animation-duration:12s;"></div>
+    <div class="firefly" style="top:65%; left:40%; animation-duration:10s;"></div>
+    <div class="firefly" style="top:75%; left:60%; animation-duration:14s;"></div>
+    <div class="firefly" style="top:68%; left:80%; animation-duration:11s;"></div>
+  </div>
+
+  <!-- Center Card -->
+  <div class="center-wrapper">
+    <div class="invite-card">
+      <div class="cap">🎓</div>
+
+      <div class="invite-sub">YOU ARE INVITED TO</div>
+      <div class="invite-title">Graduation Night</div>
+
+      <div class="invite-name">Dương Minh Hiếu</div>
+
+      <div class="invite-info">
+        <div><span>DATE</span>08.02</div>
+        <div><span>TIME</span>10:00</div>
+        <div><span>YEAR</span>2026</div>
+      </div>
+
+      <button class="rsvp-btn" id="rsvpBtn">XÁC NHẬN THAM DỰ</button>
+    </div>
+  </div>
+
+  <!-- RSVP Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-content">
+      <h3>Đã xác nhận!</h3>
+      <p>Cảm ơn bạn đã xác nhận tham dự lễ tốt nghiệp của Dương Minh Hiếu.</p>
+      <button id="closePopup">Đóng</button>
+    </div>
+  </div>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_7f6c48d84b.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+    const rsvpBtn = document.getElementById('rsvpBtn');
+    const popup = document.getElementById('popup');
+    const closePopup = document.getElementById('closePopup');
+
+    // Auto play music on first interaction
+    document.body.addEventListener('click', () => {
+      if (music.paused) {
+        music.volume = 0.4;
+        music.play().catch(() => {});
+      }
+    }, { once: true });
+
+    // RSVP popup
+    rsvpBtn.addEventListener('click', () => {
+      popup.classList.add('active');
+    });
+
+    closePopup.addEventListener('click', () => {
+      popup.classList.remove('active');
+    });
+
+    // Close popup when clicking outside
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) {
+        popup.classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
